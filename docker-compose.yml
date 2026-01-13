@@ -1,0 +1,15 @@
+services:
+  db:
+    image: postgres:17-alpine
+    container_name: ops_center_db
+    ports:
+      - "5435:5432"
+    environment:
+      POSTGRES_USER: ops_user
+      POSTGRES_PASSWORD: ops_user
+      POSTGRES_DB: ops_database
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+
+volumes:
+  pg_data:
